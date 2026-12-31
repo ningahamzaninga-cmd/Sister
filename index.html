@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Happy New Year 2027 ✨ من أخ إلى أخته</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #e85d8c;
+    --pink-dark: #c93d6c;
+    --pink-soft: #ffeaf1;
+    --ink: #4a2733;
+    --muted: #8c6271;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100vh;
+    font-family: 'Cairo', sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.55), transparent 45%),
+      radial-gradient(circle at 80% 75%, rgba(255, 190, 214, 0.65), transparent 50%),
+      linear-gradient(155deg, #ffd6e5 0%, #f59ec0 48%, #e47aa4 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 12px 20px;
+    overflow-x: hidden;
+  }
+
+  /* Floating sparkles & stars background */
+  .bg-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .bg-item {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.45);
+    animation: floatBg 11s linear infinite;
+    text-shadow: 0 2px 10px rgba(201, 61, 108, 0.25);
+  }
+  @keyframes floatBg {
+    0% { transform: translateY(108vh) scale(0.85) rotate(-8deg); opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translateY(-12vh) scale(1.1) rotate(12deg); opacity: 0; }
+  }
+
+  /* Top header pill */
+  .header-pill {
+    position: relative;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1.5px solid rgba(232, 93, 140, 0.28);
+    border-radius: 999px;
+    padding: 7px 22px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 10px 24px rgba(176, 48, 92, 0.18);
+    margin-bottom: 12px;
+  }
+  .header-pill .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--pink);
+  }
+  .header-pill .text-wrap { text-align: center; }
+  .header-pill .main {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--pink-dark);
+    direction: ltr;
+  }
+  .header-pill .sub {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  /* Book stage */
+  .stage {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 780px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1600px;
+    margin: 4px 0 14px;
+  }
+
+  .spread {
+    display: none;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    animation: bookReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .spread.active { display: flex; }
+
+  @keyframes bookReveal {
+    from { opacity: 0; transform: scale(0.96) translateY(8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  /* Cover & Back Cover */
+  .cover {
+    width: min(92vw, 360px);
+    min-height: 465px;
+    border-radius: 22px 10px 10px 22px;
+    background:
+      radial-gradient(rgba(255,255,255,0.45) 2px, transparent 2px) 0 0 / 22px 22px,
+      linear-gradient(155deg, #ff8bb2 0%, #ef6292 55%, #d94678 100%);
+    box-shadow:
+      -12px 0 0 #c23666 inset,
+      0 22px 48px rgba(155, 32, 74, 0.34),
+      0 0 0 3px rgba(255,255,255,0.85) inset;
+    padding: 28px 24px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+  }
+  .cover-ribbon {
+    background: rgba(255,255,255,0.26);
+    border: 1px solid rgba(255,255,255,0.6);
+    padding: 5px 15px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .kawaii-avatar {
+    width: 116px;
+    height: 116px;
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 26px rgba(120, 18, 54, 0.24), 0 0 0 6px rgba(255,255,255,0.35);
+    margin: 10px 0;
+  }
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 31px;
+    line-height: 1.15;
+    direction: ltr;
+  }
+  .cover h2 {
+    font-size: 20px;
+    font-weight: 800;
+    margin-top: 6px;
+  }
+  .cover p {
+    font-size: 13.5px;
+    line-height: 1.65;
+    opacity: 0.96;
+    margin-top: 6px;
+  }
+  .cover-cta {
+    margin-top: 10px;
+    background: #fff;
+    color: var(--pink-dark);
+    border: none;
+    padding: 10px 26px;
+    border-radius: 999px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(120, 18, 54, 0.22);
+  }
+
+  /* Two-page book spread */
+  .book-pages {
+    width: 100%;
+    background: #fff;
+    border-radius: 22px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    position: relative;
+    box-shadow:
+      0 22px 52px rgba(155, 32, 74, 0.25),
+      0 0 0 3px rgba(255,255,255,0.9);
+  }
+  .book-pages::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 12px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, rgba(160,40,80,0.04), rgba(160,40,80,0.18) 50%, rgba(160,40,80,0.04));
+    z-index: 3;
+  }
+
+  .page {
+    padding: 22px 20px 18px;
+    min-height: 415px;
+    background:
+      radial-gradient(rgba(232, 93, 140, 0.08) 1.5px, transparent 1.5px) 0 0 / 20px 20px,
+      #fffdfd;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+  }
+  .page-badge {
+    background: var(--pink-soft);
+    color: var(--pink-dark);
+    border: 1px solid rgba(232, 93, 140, 0.28);
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
+  }
+  .page-avatar {
+    width: 94px;
+    height: 94px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #fff5f8, #ffe4ee);
+    border: 2px dashed rgba(232, 93, 140, 0.38);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 12px auto 10px;
+    box-shadow: 0 8px 18px rgba(232, 93, 140, 0.14);
+  }
+  .page h3 {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--pink-dark);
+    margin-bottom: 6px;
+  }
+  .page p {
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: var(--ink);
+    max-width: 275px;
+    font-weight: 600;
+  }
+  .page-footer {
+    margin-top: 12px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--pink-dark);
+    background: var(--pink-soft);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .special-btn {
+    margin-top: 12px;
+    background: linear-gradient(135deg, #f06292, #c93d6c);
+    color: #fff;
+    border: none;
+    padding: 9px 20px;
+    border-radius: 999px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(201, 61, 108, 0.3);
+  }
+
+  /* Bottom navigation */
+  .controls {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1.5px solid rgba(232, 93, 140, 0.28);
+    padding: 7px 14px;
+    border-radius: 999px;
+    box-shadow: 0 10px 24px rgba(155, 32, 74, 0.18);
+  }
+  .ctrl-btn {
+    border: none;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .ctrl-btn.prev { background: var(--pink-soft); color: var(--pink-dark); }
+  .ctrl-btn.next { background: linear-gradient(135deg, #f06292, #c93d6c); color: #fff; }
+  .ctrl-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .ctrl-label {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--muted);
+    min-width: 112px;
+    text-align: center;
+  }
+
+  /* Popup Modal */
+  .modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(70, 22, 42, 0.58);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 50;
+  }
+  .modal.open { display: flex; }
+  .modal-box {
+    width: min(94vw, 450px);
+    background: #fff;
+    border-radius: 24px;
+    padding: 24px 22px 20px;
+    border: 2px solid var(--pink-soft);
+    box-shadow: 0 24px 60px rgba(90, 18, 48, 0.35);
+    text-align: center;
+    position: relative;
+  }
+  .modal-x {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: var(--pink-soft);
+    color: var(--pink-dark);
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .modal-box h3 {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--pink-dark);
+    margin: 6px 0 10px;
+  }
+  .modal-box p {
+    font-size: 14.5px;
+    line-height: 1.9;
+    color: var(--ink);
+    text-align: right;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .modal-sign {
+    text-align: right;
+    font-size: 13.5px;
+    color: var(--muted);
+    font-weight: 700;
+    margin-top: 8px;
+  }
+  .modal-btn {
+    margin-top: 14px;
+    background: linear-gradient(135deg, #f06292, #c93d6c);
+    color: #fff;
+    border: none;
+    padding: 9px 26px;
+    border-radius: 999px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  @media (max-width: 680px) {
+    .book-pages { grid-template-columns: 1fr; }
+    .book-pages::before {
+      top: 50%;
+      bottom: auto;
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: 10px;
+      transform: translateY(-50%);
+      background: linear-gradient(180deg, rgba(160,40,80,0.04), rgba(160,40,80,0.18) 50%, rgba(160,40,80,0.04));
+    }
+    .page { min-height: 295px; padding: 18px 16px 14px; }
+    .page-avatar { width: 78px; height: 78px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Reusable SVG Kawaii Cat Template -->
+  <svg id="catTemplate" style="display:none" viewBox="0 0 120 120">
+    <circle cx="60" cy="66" r="36" fill="#fff" stroke="#e85d8c" stroke-width="3"/>
+    <polygon points="32,45 26,18 52,33" fill="#fff" stroke="#e85d8c" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="88,45 94,18 68,33" fill="#fff" stroke="#e85d8c" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="80" cy="28" r="7" fill="#ff5c93"/>
+    <circle cx="91" cy="28" r="5" fill="#ff85b0"/>
+    <circle cx="85.5" cy="28" r="3" fill="#ffd166"/>
+    <ellipse cx="45" cy="68" rx="4" ry="6" fill="#3a232b"/>
+    <ellipse cx="75" cy="68" rx="4" ry="6" fill="#3a232b"/>
+    <ellipse cx="60" cy="74" rx="5.5" ry="3.8" fill="#ff7aa8"/>
+    <line x1="18" y1="64" x2="36" y2="67" stroke="#3a232b" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="18" y1="74" x2="36" y2="73" stroke="#3a232b" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="102" y1="64" x2="84" y2="67" stroke="#3a232b" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="102" y1="74" x2="84" y2="73" stroke="#3a232b" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>
+
+  <div class="bg-layer" id="bgLayer"></div>
+
+  <div class="header-pill">
+    <span class="dot"></span>
+    <div class="text-wrap">
+      <div class="main">Happy New Year 2027 ✨</div>
+      <div class="sub">من أخٍ إلى أخته العزيزة</div>
+    </div>
+    <span class="dot"></span>
+  </div>
+
+  <div class="stage">
+    <!-- Spread 0: Cover -->
+    <div class="spread active" data-label="الغلاف">
+      <div class="cover" onclick="goNext()">
+        <div class="cover-ribbon">هدية رأس السنة 2027 🎀</div>
+        <div class="kawaii-avatar" data-cat></div>
+        <div>
+          <h1>Happy New Year</h1>
+          <h2>إلى أختي العزيزة</h2>
+          <p>كلمات ودعوات صادقة من أخٍ يتمنى لكِ كل الخير والنجاح في بداية هذه السنة الجديدة.</p>
+        </div>
+        <button class="cover-cta" type="button">افتحي الكتاب 📖</button>
+      </div>
+    </div>
+
+    <!-- Spread 1: Pages 1 & 2 -->
+    <div class="spread" data-label="الصفحات 1 و 2 من 6">
+      <div class="book-pages">
+        <div class="page">
+          <div class="page-badge">رسالة #1</div>
+          <div>
+            <div class="page-avatar" data-cat></div>
+            <h3>وجودكِ نعمة يا أختي</h3>
+            <p>مرّت سنة بحلوها ومرّها، وأجمل ما فيها أنكِ كنتِ دائماً الأخت التي أفتخر بها وأطمئن لوجودها في حياتنا.</p>
+          </div>
+          <div class="page-footer">1</div>
+        </div>
+        <div class="page">
+          <div class="page-badge">رسالة #2</div>
+          <div>
+            <div class="page-avatar" data-cat></div>
+            <h3>ذكرياتنا وضحكتنا</h3>
+            <p>شكراً على كل ضحكة جميلة، وكل جلسة طيبة، وكل لحظة أخوية جعلت أيامنا مليئة بالبركة والودّ.</p>
+          </div>
+          <div class="page-footer">2</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Spread 2: Pages 3 & 4 -->
+    <div class="spread" data-label="الصفحات 3 و 4 من 6">
+      <div class="book-pages">
+        <div class="page">
+          <div class="page-badge">رسالة #3</div>
+          <div>
+            <div class="page-avatar" data-cat></div>
+            <h3>سند أخوي دائم</h3>
+            <p>أقدّر جداً طيبتكِ ووقفتكِ الدائمة بجانبي في الأوقات الصعبة، وتأكدي دائماً أن أخاكِ سندكِ في كل وقت.</p>
+          </div>
+          <div class="page-footer">3</div>
+        </div>
+        <div class="page">
+          <div class="page-badge">رسالة #4</div>
+          <div>
+            <div class="page-avatar" data-cat></div>
+            <h3>فخور بكِ دائماً</h3>
+            <p>بأخلاقكِ الطيبة وقوتكِ في مواجهة الحياة، أنا فخور جداً بأنكِ أختي، وتستحقين في 2027 كل التقدير والتوفيق.</p>
+          </div>
+          <div class="page-footer">4</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Spread 3: Pages 5 & 6 -->
+    <div class="spread" data-label="الصفحات 5 و 6 من 6">
+      <div class="book-pages">
+        <div class="page">
+          <div class="page-badge">دعاء #5</div>
+          <div>
+            <div class="page-avatar" data-cat></div>
+            <h3>دعواتي لكِ في 2027</h3>
+            <p>أسأل الله أن يرزقكِ سنة مليئة بالستر، راحة البال، الصحة، النجاح، وتحقيق كل ما تتمنينه في حياتكِ.</p>
+          </div>
+          <div class="page-footer">5</div>
+        </div>
+        <div class="page">
+          <div class="page-badge">إهداء أخوي 💌</div>
+          <div>
+            <div class="page-avatar" data-cat></div>
+            <h3>كل عام وأنتِ بخير</h3>
+            <p>كتبتُ لكِ رسالة خاصة من أخ إلى أخته بمناسبة السنة الجديدة.. اضغطي الزر بالأسفل لقراءتها.</p>
+            <button class="special-btn" type="button" onclick="openModal()">اقرئي رسالتي لكِ 💌</button>
+          </div>
+          <div class="page-footer">6</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Spread 4: Back Cover -->
+    <div class="spread" data-label="الخاتمة">
+      <div class="cover" onclick="goTo(0)">
+        <div class="cover-ribbon">بداية سنة جديدة ✨</div>
+        <div class="kawaii-avatar" data-cat></div>
+        <div>
+          <h1>2027</h1>
+          <h2>أخوّة تدوم للأبد</h2>
+          <p>حفظكِ الله وبارك في عمركِ وخطواتكِ، وكل سنة وأنتِ بألف خير يا أختي العزيزة.</p>
+        </div>
+        <button class="cover-cta" type="button">العودة إلى الغلاف ↻</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="ctrl-btn prev" id="prevBtn" onclick="goPrev()">→ السابق</button>
+    <div class="ctrl-label" id="ctrlLabel">الغلاف</div>
+    <button class="ctrl-btn next" id="nextBtn" onclick="goNext()">التالي ←</button>
+  </div>
+
+  <!-- Letter Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <button class="modal-x" type="button" onclick="closeModal()">×</button>
+      <div class="page-avatar" data-cat style="width:70px;height:70px;margin:0 auto 6px;"></div>
+      <h3>إلى أختي الغالية</h3>
+      <p>
+        بمناسبة السنة الجديدة 2027، أهديكِ هذا الكتاب البسيط من أخيكِ لأشكركِ على كل شيء جميل، وأعبّر لكِ عن فخري وتقديري الكبيرين لكِ.
+      </p>
+      <p>
+        أتمنى لكِ عاماً مليئاً بالصحة، النجاح، راحة البال، والأخبار الطيبة، وربي يحفظكِ من كل سوء ويبقيكِ دائماً بألف خير.
+      </p>
+      <div class="modal-sign">كل عام وأنتِ بألف خير وسلام ✨<br>أخوكِ الذي يتمنى لكِ الخير دائماً</div>
+      <button class="modal-btn" type="button" onclick="closeModal()">Happy New Year 2027! 🎉</button>
+    </div>
+  </div>
+
+<script>
+  // Inject SVG cats
+  const template = document.getElementById('catTemplate').innerHTML;
+  document.querySelectorAll('[data-cat]').forEach(el => {
+    el.innerHTML = `<svg viewBox="0 0 120 120" style="width:82%;height:82%;">${template}</svg>`;
+  });
+
+  // Floating background stars & sparkles
+  const bgLayer = document.getElementById('bgLayer');
+  const glyphs = ['✨', '🎀', '✦', '⭐', '🌟'];
+  for (let i = 0; i < 18; i++) {
+    const d = document.createElement('div');
+    d.className = 'bg-item';
+    d.textContent = glyphs[i % glyphs.length];
+    d.style.left = (Math.random() * 96) + 'vw';
+    d.style.fontSize = (18 + Math.random() * 22) + 'px';
+    d.style.animationDuration = (8 + Math.random() * 8) + 's';
+    d.style.animationDelay = (-Math.random() * 12) + 's';
+    bgLayer.appendChild(d);
+  }
+
+  // Book navigation
+  const spreads = Array.from(document.querySelectorAll('.spread'));
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const ctrlLabel = document.getElementById('ctrlLabel');
+  const modal = document.getElementById('modal');
+  let idx = 0;
+
+  function update() {
+    spreads.forEach((s, i) => s.classList.toggle('active', i === idx));
+    ctrlLabel.textContent = spreads[idx].dataset.label;
+    prevBtn.disabled = idx === 0;
+    nextBtn.disabled = idx === spreads.length - 1;
+  }
+  function goTo(n) {
+    if (n < 0 || n >= spreads.length) return;
+    idx = n;
+    update();
+  }
+  function goNext() { goTo(idx + 1); }
+  function goPrev() { goTo(idx - 1); }
+  function openModal() { modal.classList.add('open'); }
+  function closeModal() { modal.classList.remove('open'); }
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+  update();
+</script>
+</body>
+</html>
